@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ItemCatalogoController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::resource('catalogo', ItemCatalogoController::class)
+    ->parameters(['catalogo' => 'itemCatalogo']);
