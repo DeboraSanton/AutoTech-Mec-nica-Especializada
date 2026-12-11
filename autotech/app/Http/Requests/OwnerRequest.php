@@ -3,40 +3,41 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
-class OwnerRequest extends FormRequest
+class OwnerWebRequest extends FormRequest
 {
-    // Verifica se o usuário pode enviar os dados.
     public function authorize(): bool
     {
         return true;
     }
 
-    // Regras para validar os dados do proprietário.
     public function rules(): array
     {
+        $owner = $this->route('owner');
+
         return [
             'name' => ['required', 'string', 'max:255'],
             'cpf' => [
-            'required',
-            'string',
-            'size:14',
-        \Illuminate\Validation\Rule::unique('owners', 'cpf')->ignore($this->route('owner')),
+                'required',
+                'string',
+                'size:14',
+                Rule::unique('owners', 'cpf')->ignore($owner),
             ],
             'phone' => ['required', 'string', 'max:20'],
             'email' => ['nullable', 'email', 'max:255'],
         ];
     }
 
-    // Mensagens que aparecem quando algum dado está incorreto.
     public function messages(): array
     {
         return [
             'name.required' => 'O nome do proprietário é obrigatório.',
             'cpf.required' => 'O CPF é obrigatório.',
-            'cpf.size' => 'O CPF deve ter 14 caracteres.',
+            'cpf.size' => 'O CPF deve estar no formato 000.000.000-00.',
+            'cpf.unique' => 'Este CPF já está cadastrado.',
             'phone.required' => 'O telefone é obrigatório.',
-            'email.email' => 'Informe um endereço de e-mail válido.',
+            'email.email' => 'Informe um e-mail válido.',
         ];
     }
 }

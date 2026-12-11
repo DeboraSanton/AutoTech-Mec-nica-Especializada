@@ -7,15 +7,11 @@ use App\Http\Requests\OwnerRequest;
 
 class OwnerController extends Controller
 {
-    // Mostra todos os proprietários cadastrados.
     public function index()
     {
-        $owners = Owner::all();
-
-        return response()->json($owners);
+        return response()->json(Owner::with('vehicles')->paginate(10));
     }
 
-    // Cadastra um novo proprietário.
     public function store(OwnerRequest $request)
     {
         $owner = Owner::create($request->validated());
@@ -23,13 +19,11 @@ class OwnerController extends Controller
         return response()->json($owner, 201);
     }
 
-    // Mostra os dados de um proprietário específico.
     public function show(Owner $owner)
     {
-        return response()->json($owner);
+        return response()->json($owner->load('vehicles'));
     }
 
-    // Atualiza os dados de um proprietário.
     public function update(OwnerRequest $request, Owner $owner)
     {
         $owner->update($request->validated());
@@ -37,7 +31,6 @@ class OwnerController extends Controller
         return response()->json($owner);
     }
 
-    // Exclui um proprietário.
     public function destroy(Owner $owner)
     {
         $owner->delete();
