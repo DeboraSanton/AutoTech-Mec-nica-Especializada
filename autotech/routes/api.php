@@ -21,13 +21,20 @@ Route::middleware('auth:sanctum')->group(function () {
         return $request->user();
     });
 
+    // CRUD de proprietários.
     Route::apiResource('owners', OwnerController::class)
         ->names('api.owners');
 
-    Route::apiResource('vehicles', VehicleController::class);
+    // CRUD de veículos.
+    Route::apiResource('vehicles', VehicleController::class)
+        ->names('api.vehicles');
 
+    // CRUD do catálogo de produtos e serviços.
     Route::apiResource('itens-catalogo', ItemCatalogoController::class)
-        ->parameters(['itens-catalogo' => 'itemCatalogo']);
+        ->parameters(['itens-catalogo' => 'itemCatalogo'])
+        ->names('api.itens-catalogo');
 
-    Route::apiResource('appointments', AppointmentController::class);
+    // CRUD de agendamentos.
+    Route::apiResource('appointments', AppointmentController::class)
+        ->names('api.appointments');
 });

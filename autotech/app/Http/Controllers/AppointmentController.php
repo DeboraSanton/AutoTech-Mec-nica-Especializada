@@ -43,6 +43,8 @@ class AppointmentController extends Controller
     {
         $dados = $request->validated();
 
+        
+
         if ($this->horarioOcupado($dados)) {
             return back()->withInput()->withErrors([
                 'hora_inicio' => 'Este box já possui um agendamento nesse horário.'

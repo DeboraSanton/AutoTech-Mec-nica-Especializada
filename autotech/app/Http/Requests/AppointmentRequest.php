@@ -9,6 +9,27 @@ use Illuminate\Validation\Validator;
 
 class AppointmentRequest extends FormRequest
 {
+    protected function prepareForValidation(): void
+    {
+        $dados = [];
+
+        foreach (['data_agendamento', 'previsao_entrega'] as $campo) {
+            $valor = $this->input($campo);
+
+            if (is_string($valor) && preg_match('/^\d{2}\/\d{2}\/\d{4}$/', $valor)) {
+                $data = \DateTime::createFromFormat('!d/m/Y', $valor);
+
+                if ($data && $data->format('d/m/Y') === $valor) {
+                    $dados[$campo] = $data->format('Y-m-d');
+                }
+            }
+        }
+
+        if (!empty($dados)) {
+            $this->merge($dados);
+        }
+    }
+
     public function authorize(): bool
     {
         return true;
@@ -30,10 +51,7 @@ class AppointmentRequest extends FormRequest
             ],
             'observacoes' => ['nullable', 'string', 'max:1000'],
             'itens' => ['required', 'array', 'min:1'],
-            'itens.*.item_catalogo_id' => [
-                'required',
-                'exists:itens_catalogo,id'
-            ],
+            'itens.*.item_catalogo_id' => ['required', 'exists:itens_catalogo,id'],
             'itens.*.quantidade' => ['required', 'integer', 'min:1'],
         ];
     }

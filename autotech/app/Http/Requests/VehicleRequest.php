@@ -7,6 +7,12 @@ use Illuminate\Validation\Rule;
 
 class VehicleRequest extends FormRequest
 {
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'plate' => strtoupper(trim($this->plate ?? '')),
+        ]);
+    }
 
     public function authorize(): bool
     {
@@ -20,7 +26,7 @@ class VehicleRequest extends FormRequest
         return [
             'owner_id' => [
                 'required',
-                'exists:owners,id'
+                'exists:owners,id',
             ],
 
             'plate' => [
@@ -28,13 +34,13 @@ class VehicleRequest extends FormRequest
                 'string',
                 'max:7',
                 'regex:/^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/',
-                Rule::unique('vehicles', 'plate')->ignore($vehicle)
+                Rule::unique('vehicles', 'plate')->ignore($vehicle),
             ],
 
             'brand' => ['required', 'string', 'max:100'],
             'model' => ['required', 'string', 'max:100'],
             'year' => ['required', 'integer', 'between:1900,' . (date('Y') + 1)],
-            'mileage' => ['required', 'integer', 'min:0']
+            'mileage' => ['required', 'integer', 'min:0'],
         ];
     }
 
@@ -51,7 +57,7 @@ class VehicleRequest extends FormRequest
             'year.required' => 'O ano é obrigatório.',
             'year.between' => 'Informe um ano válido.',
             'mileage.required' => 'A quilometragem é obrigatória.',
-            'mileage.min' => 'A quilometragem não pode ser negativa.'
+            'mileage.min' => 'A quilometragem não pode ser negativa.',
         ];
     }
 }
