@@ -1,25 +1,8 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/autotech.css') }}">
-    <meta charset="UTF-8">
-    <title>Agendamentos - AutoTech</title>
-</head>
-<body>
-<nav class="autotech-nav">
-    <a class="autotech-brand" href="{{ route('appointments.index') }}">
-        AUTO<span>TECH</span>
-        <small class="autotech-subtitle">Mecânica Especializada</small>
-    </a>
+@extends('layouts.app')
+@section('title', 'Agendamentos - AutoTech')
+@section('content')
 
-    <div class="autotech-links">
-        <a href="{{ route('appointments.index') }}">Agendamentos</a>
-        <a href="{{ route('owners.index') }}">Proprietários</a>
-        <a href="{{ route('vehicles.index') }}">Veículos</a>
-        <a href="{{ route('catalogo.index') }}">Catálogo</a>
-    </div>
-</nav>
+
     <h1>Agendamentos</h1>
 
     <a href="{{ route('appointments.create') }}">Novo agendamento</a>
@@ -29,7 +12,7 @@
     @endif
 
     <form method="GET" action="{{ route('appointments.index') }}">
-        <input type="text" name="busca" placeholder="Buscar proprietário ou placa"
+        <input type="text" name="busca" placeholder="Buscar proprietÃ¡rio ou placa"
                value="{{ request('busca') }}">
         <button type="submit">Buscar</button>
     </form>
@@ -40,14 +23,14 @@
         <table border="1" cellpadding="8">
             <thead>
                 <tr>
-                    <th>Proprietário</th>
-                    <th>Veículo</th>
+                    <th>ProprietÃ¡rio</th>
+                    <th>VeÃ­culo</th>
                     <th>Data</th>
-                    <th>Horário</th>
+                    <th>HorÃ¡rio</th>
                     <th>Box</th>
                     <th>Total</th>
                     <th>Status</th>
-                    <th>Ações</th>
+                    <th>AÃ§Ãµes</th>
                 </tr>
             </thead>
             <tbody>
@@ -56,7 +39,7 @@
                         <td>{{ $appointment->owner->name }}</td>
                         <td>{{ $appointment->vehicle->plate }}</td>
                         <td>{{ \Carbon\Carbon::parse($appointment->data_agendamento)->format('d/m/Y') }}</td>
-                        <td>{{ substr($appointment->hora_inicio, 0, 5) }} às {{ substr($appointment->hora_fim, 0, 5) }}</td>
+                        <td>{{ substr($appointment->hora_inicio, 0, 5) }} ÃƒÂ s {{ substr($appointment->hora_fim, 0, 5) }}</td>
                         <td>{{ $appointment->box }}</td>
                         <td>R$ {{ number_format($appointment->valor_total, 2, ',', '.') }}</td>
                         <td>{{ ucfirst($appointment->status) }}</td>
@@ -80,5 +63,6 @@
 
         {{ $appointments->links() }}
     @endif
-</body>
-</html>
+
+@endsection
+

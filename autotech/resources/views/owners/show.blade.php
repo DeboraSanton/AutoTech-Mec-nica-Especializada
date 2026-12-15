@@ -1,26 +1,8 @@
+@extends('layouts.app')
+@section('title', 'Detalhes do Proprietário - AutoTech')
+@section('content')
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/autotech.css') }}">
-    <meta charset="UTF-8">
-    <title>Detalhes do Proprietário - AutoTech</title>
-</head>
-<body>
-<nav class="autotech-nav">
-    <a class="autotech-brand" href="{{ route('appointments.index') }}">
-        AUTO<span>TECH</span>
-        <small class="autotech-subtitle">Mecânica Especializada</small>
-    </a>
 
-    <div class="autotech-links">
-        <a href="{{ route('appointments.index') }}">Agendamentos</a>
-        <a href="{{ route('owners.index') }}">Proprietários</a>
-        <a href="{{ route('vehicles.index') }}">Veículos</a>
-        <a href="{{ route('catalogo.index') }}">Catálogo</a>
-    </div>
-</nav>
     <h1>Detalhes do Proprietário</h1>
 
     <a href="{{ route('owners.index') }}">Voltar</a>
@@ -64,5 +46,6 @@
     <br>
 
     <a href="{{ route('owners.edit', $owner) }}">Editar proprietário</a>
-</body>
-</html>
+
+@endsection
+

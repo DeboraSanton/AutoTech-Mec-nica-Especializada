@@ -1,25 +1,8 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/autotech.css') }}">
-    <meta charset="UTF-8">
-    <title>Editar Agendamento - AutoTech</title>
-</head>
-<body>
-<nav class="autotech-nav">
-    <a class="autotech-brand" href="{{ route('appointments.index') }}">
-        AUTO<span>TECH</span>
-        <small class="autotech-subtitle">Mecânica Especializada</small>
-    </a>
+@extends('layouts.app')
+@section('title', 'Editar Agendamento - AutoTech')
+@section('content')
 
-    <div class="autotech-links">
-        <a href="{{ route('appointments.index') }}">Agendamentos</a>
-        <a href="{{ route('owners.index') }}">Proprietários</a>
-        <a href="{{ route('vehicles.index') }}">Veículos</a>
-        <a href="{{ route('catalogo.index') }}">Catálogo</a>
-    </div>
-</nav>
+
     <h1>Editar Agendamento</h1>
 
     <a href="{{ route('appointments.index') }}">Voltar</a>
@@ -36,7 +19,7 @@
         @csrf
         @method('PUT')
 
-        <label>ProprietÃ¡rio:</label>
+        <label>Proprietário:</label>
         <select name="owner_id" required>
             @foreach($owners as $owner)
                 <option value="{{ $owner->id }}"
@@ -48,7 +31,7 @@
 
         <br><br>
 
-        <label>VeÃ­culo:</label>
+        <label>Veículo:</label>
         <select name="vehicle_id" required>
             @foreach($vehicles as $vehicle)
                 <option value="{{ $vehicle->id }}"
@@ -66,19 +49,19 @@
 
 <br><br>
 
-<label>PrevisÃ£o de entrega:</label>
+<label>Previsão de entrega:</label>
 <input type="date" name="previsao_entrega"
     value="{{ old('previsao_entrega', $appointment->previsao_entrega ? \Carbon\Carbon::parse($appointment->previsao_entrega)->format('Y-m-d') : '') }}">
 
         <br><br>
 
-        <label>HorÃ¡rio de inÃ­cio:</label>
+        <label>Horário de início:</label>
         <input type="time" name="hora_inicio"
             value="{{ old('hora_inicio', substr($appointment->hora_inicio, 0, 5)) }}" required>
 
         <br><br>
 
-        <label>HorÃ¡rio de tÃ©rmino:</label>
+        <label>Horário de término:</label>
         <input type="time" name="hora_fim"
             value="{{ old('hora_fim', substr($appointment->hora_fim, 0, 5)) }}" required>
 
@@ -112,15 +95,15 @@
 
         <br><br>
 
-        <label>ObservaÃ§Ãµes:</label>
+        <label>Observações:</label>
         <textarea name="observacoes">{{ old('observacoes', $appointment->observacoes) }}</textarea>
 
-        <h2>Itens do orÃ§amento</h2>
+        <h2>Itens do orçamento</h2>
 
         <div id="itens">
             @foreach($appointment->items as $indice => $appointmentItem)
                 <div class="item">
-                    <label>Produto ou serviÃ§o:</label>
+                    <label>Produto ou serviço:</label>
                     <select name="itens[{{ $indice }}][item_catalogo_id]" required>
                         @foreach($items as $item)
                             <option value="{{ $item->id }}"
@@ -145,7 +128,7 @@
 
         <br><br>
 
-        <button type="submit">Salvar alteraÃ§Ãµes</button>
+        <button type="submit">Salvar alterações</button>
     </form>
 
     <script>
@@ -159,7 +142,7 @@
 
             novoItem.innerHTML = `
                 <br>
-                <label>Produto ou serviÃ§o:</label>
+                <label>Produto ou serviço:</label>
                 <select name="itens[${contador}][item_catalogo_id]" required>
                     <option value="">Selecione</option>
                     @foreach($items as $item)
@@ -179,5 +162,6 @@
             contador++;
         }
     </script>
-</body>
-</html>
+
+@endsection
+

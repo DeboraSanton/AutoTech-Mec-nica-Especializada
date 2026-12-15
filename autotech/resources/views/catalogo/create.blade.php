@@ -1,85 +1,63 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/autotech.css') }}">
-    <meta charset="UTF-8">
-    <title>Novo item - AutoTech</title>
-</head>
-<body>
-<nav class="autotech-nav">
-    <a class="autotech-brand" href="{{ route('appointments.index') }}">
-        AUTO<span>TECH</span>
-        <small class="autotech-subtitle">Mecânica Especializada</small>
-    </a>
+@extends('layouts.app')
+@section('title', 'Novo item - AutoTech')
+@section('content')
 
-    <div class="autotech-links">
-        <a href="{{ route('appointments.index') }}">Agendamentos</a>
-        <a href="{{ route('owners.index') }}">Proprietários</a>
-        <a href="{{ route('vehicles.index') }}">Veículos</a>
-        <a href="{{ route('catalogo.index') }}">Catálogo</a>
-    </div>
-</nav>
+<h1>Cadastrar Produto ou Serviço</h1>
 
-    <h1>Cadastrar Produto ou Serviço</h1>
+@if($errors->any())
+    <ul>
+        @foreach($errors->all() as $erro)
+            <li>{{ $erro }}</li>
+        @endforeach
+    </ul>
+@endif
 
-    <form action="{{ route('catalogo.store') }}" method="POST">
-        @csrf
+<form action="{{ route('catalogo.store') }}" method="POST">
+    @csrf
 
-        <label>Nome:</label>
-        <input type="text" name="nome" required>
+    <label>Nome:</label>
+    <input type="text" name="nome" value="{{ old('nome') }}" required>
+    <br><br>
 
-        <br><br>
+    <label>Descrição:</label>
+    <textarea name="descricao">{{ old('descricao') }}</textarea>
+    <br><br>
 
-        <label>Descrição:</label>
-        <textarea name="descricao"></textarea>
+    <label>Tipo:</label>
+    <select name="tipo" required>
+        <option value="">Selecione</option>
+        <option value="produto" {{ old('tipo') == 'produto' ? 'selected' : '' }}>Produto</option>
+        <option value="servico" {{ old('tipo') == 'servico' ? 'selected' : '' }}>Serviço</option>
+    </select>
+    <br><br>
 
-        <br><br>
+    <label>Categoria:</label>
+    <input type="text" name="categoria" value="{{ old('categoria') }}" required>
+    <br><br>
 
-        <label>Tipo:</label>
-        <select name="tipo" required>
-            <option value="">Selecione</option>
-            <option value="produto">Produto</option>
-            <option value="servico">Serviço</option>
-        </select>
+    <label>Preço:</label>
+    <input type="number" name="preco" step="0.01" min="0.01" value="{{ old('preco') }}" required>
+    <br><br>
 
-        <br><br>
+    <label>Status:</label>
+    <select name="status" required>
+        <option value="1" {{ old('status', '1') == '1' ? 'selected' : '' }}>Ativo</option>
+        <option value="0" {{ old('status', '1') == '0' ? 'selected' : '' }}>Inativo</option>
+    </select>
+    <br><br>
 
-        <label>Categoria:</label>
-        <input type="text" name="categoria" required>
+    <label>Duração estimada (minutos):</label>
+    <input type="number" name="duracao_minutos" min="1" value="{{ old('duracao_minutos') }}">
+    <br><br>
 
-        <br><br>
+    <label>Estoque:</label>
+    <input type="number" name="estoque" min="0" value="{{ old('estoque') }}">
+    <br><br>
 
-        <label>Preço:</label>
-        <input type="number" name="preco" step="0.01" min="0.01" required>
+    <button type="submit">Cadastrar</button>
+</form>
 
-        <br><br>
+<br>
+<a href="{{ route('catalogo.index') }}">Voltar</a>
 
-        <label>Duração estimada (minutos):</label>
-        <input type="number" name="duracao_minutos" min="1">
-
-        @if($errors->has('duracao_minutos'))
-            <p>{{ $errors->first('duracao_minutos') }}</p>
-        @endif
-
-        <br><br>
-
-        <label>Estoque:</label>
-        <input type="number" name="estoque" min="0">
-
-        @if($errors->has('estoque'))
-            <p>{{ $errors->first('estoque') }}</p>
-        @endif
-
-        <br><br>
-
-        <button type="submit">Cadastrar</button>
-
-    </form>
-
-    <br>
-
-    <a href="{{ route('catalogo.index') }}">Voltar</a>
-
-</body>
-</html>
+@endsection

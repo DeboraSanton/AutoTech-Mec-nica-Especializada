@@ -1,99 +1,81 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/autotech.css') }}">
-    <meta charset="UTF-8">
-    <title>Catálogo - AutoTech</title>
-</head>
-<body>
-<nav class="autotech-nav">
-    <a class="autotech-brand" href="{{ route('appointments.index') }}">
-        AUTO<span>TECH</span>
-        <small class="autotech-subtitle">Mecânica Especializada</small>
-    </a>
+@extends('layouts.app')
+@section('title', 'Catálogo - AutoTech')
+@section('content')
 
-    <div class="autotech-links">
-        <a href="{{ route('appointments.index') }}">Agendamentos</a>
-        <a href="{{ route('owners.index') }}">Proprietários</a>
-        <a href="{{ route('vehicles.index') }}">Veículos</a>
-        <a href="{{ route('catalogo.index') }}">Catálogo</a>
-    </div>
-</nav>
+<h1>Catálogo de Produtos e Serviços</h1>
 
-    <h1>Catálogo de Produtos e Serviços</h1>
+<a href="{{ route('catalogo.create') }}">+ Novo item</a>
 
-    <a href="{{ route('catalogo.create') }}">+ Novo item</a>
+@if(session('success'))
+    <p>{{ session('success') }}</p>
+@endif
 
-    <form action="{{ route('catalogo.index') }}" method="GET">
+<form action="{{ route('catalogo.index') }}" method="GET">
 
-        <label>Tipo:</label>
-        <select name="tipo">
-            <option value="">Todos</option>
-            <option value="produto">Produtos</option>
-            <option value="servico">Serviços</option>
-        </select>
+    <label>Tipo:</label>
+    <select name="tipo">
+        <option value="">Todos</option>
+        <option value="produto" {{ request('tipo') == 'produto' ? 'selected' : '' }}>Produtos</option>
+        <option value="servico" {{ request('tipo') == 'servico' ? 'selected' : '' }}>Serviços</option>
+    </select>
 
-        <label>Categoria:</label>
-        <select name="categoria">
-            <option value="">Todas</option>
+    <label>Categoria:</label>
+    <select name="categoria">
+        <option value="">Todas</option>
+        @foreach($categorias as $categoria)
+            <option value="{{ $categoria }}" {{ request('categoria') == $categoria ? 'selected' : '' }}>
+                {{ $categoria }}
+            </option>
+        @endforeach
+    </select>
 
-            @foreach($categorias as $categoria)
-                <option value="{{ $categoria }}">{{ $categoria }}</option>
-            @endforeach
-        </select>
+    <label>Ordenar por preço:</label>
+    <select name="ordem">
+        <option value="menor" {{ request('ordem', 'menor') == 'menor' ? 'selected' : '' }}>Menor preço</option>
+        <option value="maior" {{ request('ordem') == 'maior' ? 'selected' : '' }}>Maior preço</option>
+    </select>
 
-        <button type="submit">Filtrar</button>
+    <button type="submit">Filtrar</button>
+    <a href="{{ route('catalogo.index') }}">Limpar filtros</a>
+</form>
 
-        <a href="{{ route('catalogo.index') }}">Limpar filtros</a>
-
-        <label>Ordenar por preço:</label>
-        <select name="ordem">
-            <option value="menor">Menor preço</option>
-            <option value="maior">Maior preço</option>
-        </select>
-
-    </form>
-
-    @if($itens->isEmpty())
-        <p>Nenhum produto ou serviço cadastrado.</p>
-    @else
-        <table border="1">
-            <thead>
+@if($itens->isEmpty())
+    <p>Nenhum produto ou serviço cadastrado.</p>
+@else
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Tipo</th>
+                <th>Categoria</th>
+                <th>Preço</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($itens as $item)
                 <tr>
-                    <th>Nome</th>
-                    <th>Tipo</th>
-                    <th>Categoria</th>
-                    <th>Preço</th>
-                    <th>Status</th>
-                    <th>Ações</th>
+                    <td>{{ $item->nome }}</td>
+                    <td>{{ $item->tipo == 'produto' ? 'Produto' : 'Serviço' }}</td>
+                    <td>{{ $item->categoria }}</td>
+                    <td>R$ {{ number_format($item->preco, 2, ',', '.') }}</td>
+                    <td>{{ $item->status ? 'Ativo' : 'Inativo' }}</td>
+                    <td>
+                        <a href="{{ route('catalogo.edit', $item->id) }}">Editar</a>
+
+                        <form action="{{ route('catalogo.destroy', $item->id) }}" method="POST" style="display:inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" onclick="return confirm('Deseja excluir este item?')">Excluir</button>
+                        </form>
+                    </td>
                 </tr>
-            </thead>
+            @endforeach
+        </tbody>
+    </table>
 
-            <tbody>
-                @foreach($itens as $item)
-                    <tr>
-                        <td>{{ $item->nome }}</td>
-                        <td>{{ $item->tipo }}</td>
-                        <td>{{ $item->categoria }}</td>
-                        <td>R$ {{ number_format($item->preco, 2, ',', '.') }}</td>
-                        <td>{{ $item->status ? 'Ativo' : 'Inativo' }}</td>
+    {{ $itens->links() }}
+@endif
 
-                        <td>
-                            <a href="{{ route('catalogo.edit', $item->id) }}">Editar</a>
-
-                            <form action="{{ route('catalogo.destroy', $item->id) }}" method="POST">
-                                @csrf
-                                @method('DELETE')
-
-                                <button type="submit">Excluir</button>
-                            </form>
-                        </td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
-    @endif
-
-</body>
-</html>
+@endsection
