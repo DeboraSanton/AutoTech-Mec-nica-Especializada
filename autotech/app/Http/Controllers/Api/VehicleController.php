@@ -5,13 +5,14 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Vehicle;
 use App\Http\Requests\VehicleRequest;
+use App\Http\Resources\VehicleResource;
 
 class VehicleController extends Controller
 {
     // Lista os veículos com seus proprietários.
     public function index()
     {
-        return response()->json(
+        return VehicleResource::collection(
             Vehicle::with('owner')->paginate(10)
         );
     }
@@ -21,13 +22,15 @@ class VehicleController extends Controller
     {
         $vehicle = Vehicle::create($request->validated());
 
-        return response()->json($vehicle->load('owner'), 201);
+        return (new VehicleResource($vehicle->load('owner')))
+            ->response()
+            ->setStatusCode(201);
     }
 
     // Exibe um veículo.
     public function show(Vehicle $vehicle)
     {
-        return response()->json($vehicle->load('owner'));
+        return new VehicleResource($vehicle->load('owner'));
     }
 
     // Atualiza um veículo.
@@ -35,7 +38,7 @@ class VehicleController extends Controller
     {
         $vehicle->update($request->validated());
 
-        return response()->json($vehicle->load('owner'));
+        return new VehicleResource($vehicle->load('owner'));
     }
 
     // Exclui um veículo.

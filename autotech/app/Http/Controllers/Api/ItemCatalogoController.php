@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\ItemCatalogo;
+use App\Http\Resources\ItemCatalogoResource;
 use Illuminate\Http\Request;
 
 class ItemCatalogoController extends Controller
@@ -23,7 +24,7 @@ class ItemCatalogoController extends Controller
 
         $itens = $consulta->orderBy('nome')->paginate(10);
 
-        return response()->json($itens);
+        return ItemCatalogoResource::collection($itens);
     }
 
     // Cadastra um produto ou serviço.
@@ -40,15 +41,13 @@ class ItemCatalogoController extends Controller
             'status' => 'sometimes|boolean',
         ]);
 
-        if ($dados['tipo'] === 'produto' &&
-            !isset($dados['estoque'])) {
+        if ($dados['tipo'] === 'produto' && !isset($dados['estoque'])) {
             return response()->json([
                 'message' => 'Informe a quantidade em estoque.'
             ], 422);
         }
 
-        if ($dados['tipo'] === 'servico' &&
-            !isset($dados['duracao_minutos'])) {
+        if ($dados['tipo'] === 'servico' && !isset($dados['duracao_minutos'])) {
             return response()->json([
                 'message' => 'Informe a duração do serviço.'
             ], 422);
@@ -56,13 +55,15 @@ class ItemCatalogoController extends Controller
 
         $item = ItemCatalogo::create($dados);
 
-        return response()->json($item, 201);
+        return (new ItemCatalogoResource($item))
+            ->response()
+            ->setStatusCode(201);
     }
 
     // Exibe um produto ou serviço.
     public function show(ItemCatalogo $itemCatalogo)
     {
-        return response()->json($itemCatalogo);
+        return new ItemCatalogoResource($itemCatalogo);
     }
 
     // Atualiza um produto ou serviço.
@@ -79,15 +80,13 @@ class ItemCatalogoController extends Controller
             'status' => 'sometimes|boolean',
         ]);
 
-        if ($dados['tipo'] === 'produto' &&
-            !isset($dados['estoque'])) {
+        if ($dados['tipo'] === 'produto' && !isset($dados['estoque'])) {
             return response()->json([
                 'message' => 'Informe a quantidade em estoque.'
             ], 422);
         }
 
-        if ($dados['tipo'] === 'servico' &&
-            !isset($dados['duracao_minutos'])) {
+        if ($dados['tipo'] === 'servico' && !isset($dados['duracao_minutos'])) {
             return response()->json([
                 'message' => 'Informe a duração do serviço.'
             ], 422);
@@ -95,7 +94,7 @@ class ItemCatalogoController extends Controller
 
         $itemCatalogo->update($dados);
 
-        return response()->json($itemCatalogo);
+        return new ItemCatalogoResource($itemCatalogo);
     }
 
     // Exclui um produto ou serviço.

@@ -3,23 +3,37 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Owner;
+use App\Models\Vehicle;
+use App\Models\ItemCatalogo;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Cria o usuário administrador se ainda não existir.
+        User::firstOrCreate(
+            ['email' => 'admin@autotech.com'],
+            [
+                'name' => 'Administrador',
+                'password' => 'AutoTech@2026',
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Cria proprietários fictícios.
+        $owners = Owner::factory(2)->create();
+
+        // Cria veículos vinculados aos proprietários.
+        foreach ($owners as $owner) {
+            Vehicle::factory()->create([
+                'owner_id' => $owner->id,
+            ]);
+        }
+
+        // Cria produtos e serviços fictícios.
+        ItemCatalogo::factory(2)->create();
+
+        ItemCatalogo::factory(2)->servico()->create();
     }
 }

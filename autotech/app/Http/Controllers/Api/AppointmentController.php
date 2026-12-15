@@ -7,6 +7,7 @@ use App\Models\Appointment;
 use App\Models\AppointmentItem;
 use App\Models\ItemCatalogo;
 use App\Http\Requests\AppointmentRequest;
+use App\Http\Resources\AppointmentResource;
 use Illuminate\Support\Facades\DB;
 
 class AppointmentController extends Controller
@@ -20,7 +21,7 @@ class AppointmentController extends Controller
             'items.itemCatalogo'
         ])->orderByDesc('data_agendamento')->paginate(10);
 
-        return response()->json($appointments);
+        return AppointmentResource::collection($appointments);
     }
 
     // Cadastra um agendamento.
@@ -53,18 +54,27 @@ class AppointmentController extends Controller
             return $appointment;
         });
 
-        return response()->json(
-            $appointment->load(['owner', 'vehicle', 'items.itemCatalogo']),
-            201
-        );
+        $appointment->load([
+            'owner',
+            'vehicle',
+            'items.itemCatalogo'
+        ]);
+
+        return (new AppointmentResource($appointment))
+            ->response()
+            ->setStatusCode(201);
     }
 
     // Exibe um agendamento.
     public function show(Appointment $appointment)
     {
-        return response()->json(
-            $appointment->load(['owner', 'vehicle', 'items.itemCatalogo'])
-        );
+        $appointment->load([
+            'owner',
+            'vehicle',
+            'items.itemCatalogo'
+        ]);
+
+        return new AppointmentResource($appointment);
     }
 
     // Atualiza um agendamento.
@@ -96,13 +106,13 @@ class AppointmentController extends Controller
             $this->salvarItens($appointment, $dados['itens']);
         });
 
-        return response()->json(
-            $appointment->fresh()->load([
-                'owner',
-                'vehicle',
-                'items.itemCatalogo'
-            ])
-        );
+        $appointment->refresh()->load([
+            'owner',
+            'vehicle',
+            'items.itemCatalogo'
+        ]);
+
+        return new AppointmentResource($appointment);
     }
 
     // Exclui um agendamento.

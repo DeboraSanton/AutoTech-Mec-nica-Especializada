@@ -4,31 +4,34 @@ namespace App\Http\Controllers;
 
 use App\Models\Owner;
 use App\Http\Requests\OwnerRequest;
+use App\Http\Resources\OwnerResource;
 
 class OwnerController extends Controller
 {
     public function index()
     {
-        return response()->json(Owner::with('vehicles')->paginate(10));
+        return OwnerResource::collection(
+            Owner::with('vehicles')->paginate(10)
+        );
     }
 
     public function store(OwnerRequest $request)
     {
         $owner = Owner::create($request->validated());
 
-        return response()->json($owner, 201);
+        return new OwnerResource($owner);
     }
 
     public function show(Owner $owner)
     {
-        return response()->json($owner->load('vehicles'));
+        return new OwnerResource($owner->load('vehicles'));
     }
 
     public function update(OwnerRequest $request, Owner $owner)
     {
         $owner->update($request->validated());
 
-        return response()->json($owner);
+        return new OwnerResource($owner);
     }
 
     public function destroy(Owner $owner)
