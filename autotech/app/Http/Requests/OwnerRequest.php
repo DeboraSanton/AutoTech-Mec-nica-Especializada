@@ -5,7 +5,7 @@ namespace App\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class OwnerWebRequest extends FormRequest
+class OwnerRequest extends FormRequest
 {
     public function authorize(): bool
     {
@@ -21,7 +21,7 @@ class OwnerWebRequest extends FormRequest
             'cpf' => [
                 'required',
                 'string',
-                'size:14',
+                'regex:/^\d{3}\.?\d{3}\.?\d{3}-?\d{2}$/',
                 Rule::unique('owners', 'cpf')->ignore($owner),
             ],
             'phone' => ['required', 'string', 'max:20'],
@@ -34,7 +34,7 @@ class OwnerWebRequest extends FormRequest
         return [
             'name.required' => 'O nome do proprietário é obrigatório.',
             'cpf.required' => 'O CPF é obrigatório.',
-            'cpf.size' => 'O CPF deve estar no formato 000.000.000-00.',
+            'cpf.regex' => 'Informe um CPF válido no formato 000.000.000-00 ou somente números.',
             'cpf.unique' => 'Este CPF já está cadastrado.',
             'phone.required' => 'O telefone é obrigatório.',
             'email.email' => 'Informe um e-mail válido.',

@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -22,7 +21,7 @@
         @csrf
         @method('PUT')
 
-        <label>Proprietário:</label>
+        <label>ProprietÃ¡rio:</label>
         <select name="owner_id" required>
             @foreach($owners as $owner)
                 <option value="{{ $owner->id }}"
@@ -34,7 +33,7 @@
 
         <br><br>
 
-        <label>Veículo:</label>
+        <label>VeÃ­culo:</label>
         <select name="vehicle_id" required>
             @foreach($vehicles as $vehicle)
                 <option value="{{ $vehicle->id }}"
@@ -46,19 +45,25 @@
 
         <br><br>
 
-        <label>Data:</label>
-        <input type="date" name="data_agendamento"
-            value="{{ old('data_agendamento', $appointment->data_agendamento) }}" required>
+    <label>Data:</label>
+<input type="date" name="data_agendamento"
+    value="{{ old('data_agendamento', \Carbon\Carbon::parse($appointment->data_agendamento)->format('Y-m-d')) }}" required>
+
+<br><br>
+
+<label>PrevisÃ£o de entrega:</label>
+<input type="date" name="previsao_entrega"
+    value="{{ old('previsao_entrega', $appointment->previsao_entrega ? \Carbon\Carbon::parse($appointment->previsao_entrega)->format('Y-m-d') : '') }}">
 
         <br><br>
 
-        <label>Horário de início:</label>
+        <label>HorÃ¡rio de inÃ­cio:</label>
         <input type="time" name="hora_inicio"
             value="{{ old('hora_inicio', substr($appointment->hora_inicio, 0, 5)) }}" required>
 
         <br><br>
 
-        <label>Horário de término:</label>
+        <label>HorÃ¡rio de tÃ©rmino:</label>
         <input type="time" name="hora_fim"
             value="{{ old('hora_fim', substr($appointment->hora_fim, 0, 5)) }}" required>
 
@@ -76,9 +81,7 @@
 
         <br><br>
 
-        <label>Previsão de entrega:</label>
-        <input type="date" name="previsao_entrega"
-            value="{{ old('previsao_entrega', $appointment->previsao_entrega) }}">
+
 
         <br><br>
 
@@ -94,15 +97,15 @@
 
         <br><br>
 
-        <label>Observações:</label>
+        <label>ObservaÃ§Ãµes:</label>
         <textarea name="observacoes">{{ old('observacoes', $appointment->observacoes) }}</textarea>
 
-        <h2>Itens do orçamento</h2>
+        <h2>Itens do orÃ§amento</h2>
 
         <div id="itens">
             @foreach($appointment->items as $indice => $appointmentItem)
                 <div class="item">
-                    <label>Produto ou serviço:</label>
+                    <label>Produto ou serviÃ§o:</label>
                     <select name="itens[{{ $indice }}][item_catalogo_id]" required>
                         @foreach($items as $item)
                             <option value="{{ $item->id }}"
@@ -127,7 +130,7 @@
 
         <br><br>
 
-        <button type="submit">Salvar alterações</button>
+        <button type="submit">Salvar alteraÃ§Ãµes</button>
     </form>
 
     <script>
@@ -141,7 +144,7 @@
 
             novoItem.innerHTML = `
                 <br>
-                <label>Produto ou serviço:</label>
+                <label>Produto ou serviÃ§o:</label>
                 <select name="itens[${contador}][item_catalogo_id]" required>
                     <option value="">Selecione</option>
                     @foreach($items as $item)

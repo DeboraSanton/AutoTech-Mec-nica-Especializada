@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -72,6 +71,7 @@
 
         <label>Previsão de entrega:</label>
         <input type="date" name="previsao_entrega" value="{{ old('previsao_entrega') }}">
+        <output id="teste-data"></output>
 
         <br><br>
 
@@ -147,5 +147,11 @@
             contador++;
         }
     </script>
+
+    <script>
+document.querySelector('[name="data_agendamento"]').addEventListener('change', function () {
+    document.getElementById('teste-data').textContent = 'Valor recebido: ' + this.value;
+});
+</script>
 </body>
 </html>

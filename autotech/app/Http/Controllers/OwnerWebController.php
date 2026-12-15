@@ -2,63 +2,97 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Owner;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class OwnerWebController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    // Listar proprietários e permitir busca
+    public function index(Request $request)
     {
-        //
+        $owners = Owner::with('vehicles')
+            ->when($request->filled('busca'), function ($query) use ($request) {
+                $busca = $request->busca;
+
+                $query->where('name', 'like', "%{$busca}%")
+                    ->orWhere('cpf', 'like', "%{$busca}%");
+            })
+            ->orderBy('name')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('owners.index', compact('owners'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
+    // Mostrar formulário de cadastro
     public function create()
     {
-        //
+        return view('owners.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
+    // Salvar novo proprietário
     public function store(Request $request)
     {
-        //
+        $dados = $request->validate([
+            'name' => 'required|string|max:255',
+            'cpf' => 'required|string|max:14|unique:owners,cpf',
+            'phone' => 'required|string|max:20',
+            'email' => 'nullable|email|max:255',
+        ]);
+
+        Owner::create($dados);
+
+        return redirect()->route('owners.index')
+            ->with('success', 'Proprietário cadastrado com sucesso!');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    // Mostrar detalhes do proprietário
+    public function show(Owner $owner)
     {
-        //
+        $owner->load('vehicles');
+
+        return view('owners.show', compact('owner'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    // Mostrar formulário de edição
+    public function edit(Owner $owner)
     {
-        //
+        return view('owners.edit', compact('owner'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    // Atualizar proprietário
+    public function update(Request $request, Owner $owner)
     {
-        //
+        $dados = $request->validate([
+            'name' => 'required|string|max:255',
+            'cpf' => [
+                'required',
+                'string',
+                'max:14',
+                Rule::unique('owners', 'cpf')->ignore($owner->id),
+            ],
+            'phone' => 'required|string|max:20',
+            'email' => 'nullable|email|max:255',
+        ]);
+
+        $owner->update($dados);
+
+        return redirect()->route('owners.index')
+            ->with('success', 'Proprietário atualizado com sucesso!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    // Excluir proprietário
+    public function destroy(Owner $owner)
     {
-        //
+        if ($owner->vehicles()->exists()) {
+            return redirect()->route('owners.index')
+                ->with('error', 'Não é possível excluir um proprietário que possui veículos cadastrados.');
+        }
+
+        $owner->delete();
+
+        return redirect()->route('owners.index')
+            ->with('success', 'Proprietário excluído com sucesso!');
     }
 }
