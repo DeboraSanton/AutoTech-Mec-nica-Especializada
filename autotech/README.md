@@ -1,58 +1,219 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AutoTech – Mecânica Especializada
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistema web desenvolvido em Laravel para gerenciamento de uma oficina mecânica, como parte do Projeto Integrador do curso Técnico em Desenvolvimento de Sistemas do SENAI-SP.
 
-## About Laravel
+## Sobre o projeto
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+O AutoTech tem como objetivo facilitar o gerenciamento de proprietários, veículos, produtos, serviços e agendamentos de uma oficina mecânica.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tecnologias utilizadas
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.5
+- Laravel 13
+- PostgreSQL
+- Composer
+- Blade
+- HTML, CSS e JavaScript
+- Laravel Sanctum para autenticação da API
 
-## Learning Laravel
+## Funcionalidades
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 1. Proprietários
+- Cadastro de proprietários.
+- Listagem e consulta.
+- Edição e exclusão.
+- Associação com veículos.
+- Validação de CPF e dados obrigatórios.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Veículos
+- Cadastro de veículos.
+- Associação com proprietários.
+- Consulta, edição e exclusão.
+- Validação de placa, marca, modelo, ano e quilometragem.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 3. Catálogo de produtos e serviços
+- Cadastro de produtos e serviços.
+- Informações de nome, descrição, categoria e preço.
+- Controle de estoque para produtos.
+- Duração em minutos para serviços.
+- Controle de status.
 
-## Agentic Development
+### 4. Agendamentos
+- Cadastro e consulta de agendamentos.
+- Associação com proprietário e veículo.
+- Inclusão de produtos e serviços.
+- Cálculo do valor total.
+- Controle de data, horário e box.
+- Verificação de conflito de horários.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Regras de negócio
+
+- Todo veículo deve estar associado a um proprietário cadastrado.
+- A placa do veículo deve seguir o formato antigo ou Mercosul.
+- O CPF do proprietário deve ser informado em formato válido.
+- Produtos devem possuir controle de estoque.
+- Serviços devem possuir duração em minutos.
+- Os preços devem ser positivos.
+- Um mesmo box não pode possuir agendamentos em horários conflitantes.
+
+## Instalação e configuração
+
+### Requisitos
+
+- PHP 8.2 ou superior.
+- Composer.
+- PostgreSQL 16 ou superior.
+
+### Passo a passo
+
+1. Clone o repositório:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/DeboraSanton/AutoTech-Mec-nica-Especializada.git
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+2. Entre na pasta do projeto Laravel:
 
-## Contributing
+```bash
+cd AutoTech-Mec-nica-Especializada/autotech
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+3. Instale as dependências:
 
-## Code of Conduct
+```bash
+composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4. Crie o arquivo de ambiente:
 
-## Security Vulnerabilities
+```bash
+cp .env.example .env
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+No Windows PowerShell, também é possível usar:
 
-## License
+```powershell
+Copy-Item .env.example .env
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+5. Gere a chave da aplicação:
+
+```bash
+php artisan key:generate
+```
+
+6. Configure o banco PostgreSQL no arquivo `.env`, informando o nome do banco, usuário, senha e conexão.
+
+7. Execute as migrations e os dados iniciais:
+
+```bash
+php artisan migrate --seed
+```
+
+8. Inicie o servidor:
+
+```bash
+php artisan serve
+```
+
+A aplicação estará disponível em:
+
+http://127.0.0.1:8000
+
+## Rotas web
+
+| Caminho | Funcionalidade |
+|---|---|
+| `/owners` | Gerenciamento de proprietários |
+| `/vehicles` | Gerenciamento de veículos |
+| `/catalogo` | Catálogo de produtos e serviços |
+| `/appointments` | Gerenciamento de agendamentos |
+
+## API REST
+
+As rotas da API utilizam autenticação por token com Laravel Sanctum.
+
+### Autenticação
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| POST | `/api/login` | Realizar login |
+| POST | `/api/logout` | Encerrar sessão |
+| GET | `/api/user` | Consultar usuário autenticado |
+
+### Proprietários
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/api/owners` | Listar proprietários |
+| POST | `/api/owners` | Cadastrar proprietário |
+| GET | `/api/owners/{id}` | Consultar proprietário |
+| PUT/PATCH | `/api/owners/{id}` | Atualizar proprietário |
+| DELETE | `/api/owners/{id}` | Excluir proprietário |
+
+### Veículos
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/api/vehicles` | Listar veículos |
+| POST | `/api/vehicles` | Cadastrar veículo |
+| GET | `/api/vehicles/{id}` | Consultar veículo |
+| PUT/PATCH | `/api/vehicles/{id}` | Atualizar veículo |
+| DELETE | `/api/vehicles/{id}` | Excluir veículo |
+
+### Catálogo
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/api/itens-catalogo` | Listar produtos e serviços |
+| POST | `/api/itens-catalogo` | Cadastrar item |
+| GET | `/api/itens-catalogo/{id}` | Consultar item |
+| PUT/PATCH | `/api/itens-catalogo/{id}` | Atualizar item |
+| DELETE | `/api/itens-catalogo/{id}` | Excluir item |
+
+### Agendamentos
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| GET | `/api/appointments` | Listar agendamentos |
+| POST | `/api/appointments` | Cadastrar agendamento |
+| GET | `/api/appointments/{id}` | Consultar agendamento |
+| PUT/PATCH | `/api/appointments/{id}` | Atualizar agendamento |
+| DELETE | `/api/appointments/{id}` | Excluir agendamento |
+
+### Autenticação das requisições
+
+Após realizar o login, utilize o token retornado no cabeçalho das requisições protegidas:
+
+```http
+Authorization: Bearer SEU_TOKEN
+Accept: application/json
+```
+
+As respostas da API utilizam JSON e os dados são organizados por API Resources.
+
+## Banco de dados
+
+O projeto utiliza PostgreSQL e migrations para criação das tabelas.
+
+Também possui Factories e Seeders para geração de dados fictícios utilizados em demonstrações e testes.
+
+## Testes
+
+Para executar os testes automatizados:
+
+```bash
+php artisan test
+```
+
+## Desenvolvedoras
+
+Projeto desenvolvido por Débora Santon e Ana Clara, como atividade do curso Técnico em Desenvolvimento de Sistemas do SENAI-SP.
+
+## Instituição
+
+SENAI-SP – Serviço Nacional de Aprendizagem Industrial
+
+Unidade Curricular: Programação Back-End
+
+Projeto Integrador – AutoTech Mecânica Especializada
