@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ asset('css/autotech.css') }}">
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -20,7 +22,22 @@
         @endif
     </head>
     <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col">
+<nav class="autotech-nav">
+    <a class="autotech-brand" href="{{ route('appointments.index') }}">
+        AUTO<span>TECH</span>
+        <small class="autotech-subtitle">Mecânica Especializada</small>
+    </a>
+
+    <div class="autotech-links">
+        <a href="{{ route('appointments.index') }}">Agendamentos</a>
+        <a href="{{ route('owners.index') }}">Proprietários</a>
+        <a href="{{ route('vehicles.index') }}">Veículos</a>
+        <a href="{{ route('catalogo.index') }}">Catálogo</a>
+    </div>
+</nav>
         <header class="w-full lg:max-w-4xl max-w-[335px] text-sm mb-6 not-has-[nav]:hidden">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ asset('css/autotech.css') }}">
             @if (Route::has('login'))
                 <nav class="flex items-center justify-end gap-4">
                     @auth

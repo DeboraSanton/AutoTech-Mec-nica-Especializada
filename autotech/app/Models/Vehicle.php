@@ -3,10 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Vehicle extends Model
 {
-    // Campos que podem ser preenchidos pelo formulário.
+    use HasFactory;
+
+    // Campos que podem ser preenchidos.
     protected $fillable = [
         'owner_id',
         'plate',
@@ -16,9 +19,15 @@ class Vehicle extends Model
         'mileage',
     ];
 
-    // Um veículo pertence a um proprietário.
+    // O veículo pertence a um proprietário.
     public function owner()
     {
         return $this->belongsTo(Owner::class);
+    }
+
+    // Um veículo pode ter vários agendamentos.
+    public function appointments()
+    {
+        return $this->hasMany(Appointment::class);
     }
 }
