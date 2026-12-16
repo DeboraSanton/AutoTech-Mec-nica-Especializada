@@ -12,7 +12,7 @@
     @endif
 
     <form method="GET" action="{{ route('appointments.index') }}">
-        <input type="text" name="busca" placeholder="Buscar proprietÃ¡rio ou placa"
+        <input type="text" name="busca" placeholder="Buscar proprietario ou placa"
                value="{{ request('busca') }}">
         <button type="submit">Buscar</button>
     </form>
@@ -23,14 +23,14 @@
         <table border="1" cellpadding="8">
             <thead>
                 <tr>
-                    <th>ProprietÃ¡rio</th>
-                    <th>VeÃ­culo</th>
+                    <th>Proprietario</th>
+                    <th>Veiculo</th>
                     <th>Data</th>
-                    <th>HorÃ¡rio</th>
+                    <th>Horario</th>
                     <th>Box</th>
                     <th>Total</th>
                     <th>Status</th>
-                    <th>AÃ§Ãµes</th>
+                    <th>Observações</th>
                 </tr>
             </thead>
             <tbody>
@@ -39,7 +39,7 @@
                         <td>{{ $appointment->owner->name }}</td>
                         <td>{{ $appointment->vehicle->plate }}</td>
                         <td>{{ \Carbon\Carbon::parse($appointment->data_agendamento)->format('d/m/Y') }}</td>
-                        <td>{{ substr($appointment->hora_inicio, 0, 5) }} ÃƒÂ s {{ substr($appointment->hora_fim, 0, 5) }}</td>
+                        <td>{{ substr($appointment->hora_inicio, 0, 5) }} as {{ substr($appointment->hora_fim, 0, 5) }}</td>
                         <td>{{ $appointment->box }}</td>
                         <td>R$ {{ number_format($appointment->valor_total, 2, ',', '.') }}</td>
                         <td>{{ ucfirst($appointment->status) }}</td>
