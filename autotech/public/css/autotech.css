@@ -1,5 +1,7 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
+/* CORES DO AUTOTECH */
 :root {
     --navy: #142B49;
     --navy-light: #203F63;
@@ -29,6 +31,7 @@ body {
     line-height: 1.6;
 }
 
+/* MENU SUPERIOR */
 .autotech-nav {
     background: var(--navy);
     color: white;
@@ -84,60 +87,55 @@ body {
     color: white;
 }
 
-body > h1,
-body > h2,
-body > p,
-body > form,
-body > table,
-body > ul,
-body > a,
-body > div,
-body > section {
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 1180px;
-}
-
+/* TITULOS E CONTEUDO */
 body > h1 {
-    margin-top: 35px;
-    margin-bottom: 22px;
+    max-width: 1180px;
+    margin: 35px auto 22px;
+    padding: 0 20px;
     color: var(--navy);
     font-size: 27px;
     font-weight: 800;
 }
 
 body > h2 {
-    margin-top: 28px;
+    max-width: 1180px;
+    margin: 28px auto 15px;
+    padding: 0 20px;
     color: var(--navy);
 }
 
+body > p {
+    max-width: 1180px;
+    margin: 10px auto;
+    padding: 10px 20px;
+}
+
+/* LINKS */
 body > a:not(.autotech-brand) {
     display: inline-block;
-    margin-top: 8px;
-    margin-bottom: 15px;
+    margin: 8px 20px 15px;
     color: var(--blue);
     text-decoration: none;
     font-weight: 600;
 }
 
-form {
-    max-width: 1180px;
+a:hover {
+    opacity: .85;
 }
 
-body > form,
-body > table,
-body > ul {
-    background: white;
+/* FORMULARIOS */
+body > form {
+    max-width: 1180px;
+    margin: 15px auto 25px;
     padding: 25px;
+    background: var(--white);
     border: 1px solid var(--border);
     border-radius: 12px;
     box-shadow: var(--shadow);
-    margin-top: 15px;
-    margin-bottom: 25px;
 }
 
-label {
-    display: inline-block;
+form label {
+    display: block;
     margin: 8px 0 6px;
     color: var(--navy);
     font-weight: 600;
@@ -146,7 +144,7 @@ label {
 input,
 select,
 textarea {
-    display: inline-block;
+    width: 100%;
     max-width: 100%;
     min-height: 42px;
     padding: 10px 12px;
@@ -154,7 +152,8 @@ textarea {
     border-radius: 7px;
     background: white;
     color: var(--text);
-    font: inherit;
+    font-family: inherit;
+    font-size: 14px;
     outline: none;
     transition: .2s;
 }
@@ -168,10 +167,10 @@ textarea:focus {
 
 textarea {
     min-height: 90px;
-    width: 100%;
     resize: vertical;
 }
 
+/* BOTOES */
 button,
 input[type="submit"] {
     border: none;
@@ -179,7 +178,8 @@ input[type="submit"] {
     padding: 10px 17px;
     background: var(--blue);
     color: white;
-    font: inherit;
+    font-family: inherit;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     transition: .2s;
@@ -191,7 +191,7 @@ input[type="submit"]:hover {
 }
 
 button[type="button"] {
-    background: #EAF2FA;
+    background: var(--blue-light);
     color: var(--navy);
 }
 
@@ -199,9 +199,11 @@ button[type="button"]:hover {
     background: #D5E6F7;
 }
 
-table {
+/* TABELAS */
+body > table {
     width: calc(100% - 40px);
     max-width: 1180px;
+    margin: 20px auto 30px;
     border-collapse: collapse;
     overflow: hidden;
     background: white;
@@ -210,7 +212,7 @@ table {
     box-shadow: var(--shadow);
 }
 
-th {
+table th {
     padding: 14px 12px;
     background: var(--navy);
     color: white;
@@ -220,42 +222,49 @@ th {
     letter-spacing: .4px;
 }
 
-td {
+table td {
     padding: 13px 12px;
     border-bottom: 1px solid var(--border);
 }
 
-tr:last-child td {
+table tr:last-child td {
     border-bottom: none;
 }
 
-tbody tr:hover {
+table tbody tr:hover {
     background: #F6F9FC;
 }
 
-td a {
+table td a {
     color: var(--blue);
     text-decoration: none;
     font-weight: 600;
     margin-right: 8px;
 }
 
-td form {
+/* BOTOES DE EXCLUIR NAS TABELAS */
+table td form {
     display: inline;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
 
-td button {
+table td button {
     padding: 7px 10px;
     font-size: 12px;
     background: #FCEBEC;
     color: var(--red);
 }
 
-td button:hover {
+table td button:hover {
     background: var(--red);
     color: white;
 }
 
+/* ITENS DE AGENDAMENTO */
 .item {
     padding: 16px;
     margin: 12px 0;
@@ -264,26 +273,26 @@ td button:hover {
     border-radius: 9px;
 }
 
-p {
-    line-height: 1.7;
-}
-
-body > p {
-    padding: 10px 0;
-}
-
+/* MENSAGENS */
 body > ul {
+    max-width: 1180px;
+    margin: 15px auto 25px;
+    padding: 15px 35px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
     color: var(--red);
 }
 
-body > form > button[type="submit"] {
-    margin-top: 15px;
+/* PAGINACAO */
+nav[role="navigation"] {
+    max-width: 1180px;
+    margin: 25px auto;
+    padding: 0 20px;
 }
 
-a:hover {
-    opacity: .85;
-}
-
+/* RESPONSIVIDADE */
 @media (max-width: 700px) {
     .autotech-nav {
         align-items: flex-start;
@@ -292,6 +301,7 @@ a:hover {
 
     .autotech-links {
         width: 100%;
+        gap: 5px;
     }
 
     .autotech-links a {
@@ -300,22 +310,20 @@ a:hover {
 
     body > h1,
     body > h2,
-    body > p,
-    body > form,
-    body > ul {
+    body > p {
         margin-left: 15px;
         margin-right: 15px;
     }
 
-    table {
+    body > form {
+        margin: 15px;
+        padding: 18px;
+    }
+
+    body > table {
         display: block;
         overflow-x: auto;
         width: calc(100% - 30px);
         margin-left: 15px;
-    }
-
-    input,
-    select {
-        max-width: 100%;
     }
 }
